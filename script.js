@@ -1,45 +1,50 @@
+let output = "";
+
 let idAnswer = prompt("Are you wearing your school ID? (yes/no)");
 idAnswer = idAnswer.toLowerCase();
 
 if (idAnswer === "yes") {
-  document.getElementById("output").innerHTML = "Welcome to the event!";
+  output += "Welcome to the event!<br>";
 } else {
-  document.getElementById("output").innerHTML = "Access denied.";
+  output += "Access denied.<br>";
 }
 let studentAnswer = prompt("Are you a student? (yes/no)");
 let seniorAnswer = prompt("Are you a senior citizen? (yes/no)");
 studentAnswer = studentAnswer.toLowerCase();
 seniorAnswer = seniorAnswer.toLowerCase();
-if (studentAnswer === "yes" || seniorAnswer === "yes") {
-  document.getElementById("output").innerHTML = "You get a discounted fare!";
+
+if (seniorAnswer === "yes") {
+  output += "You get a discounted fare!<br>";
+} else if (studentAnswer === "yes") {
+  output += "You get a discounted fare!<br>";
 } else {
-  document.getElementById("output").innerHTML = "You pay the regular fare.";
+  output += "You pay the regular fare.<br>";
 }
 let score = Number(prompt("What is your quiz score? (0-100)"));
 if (score < 0 || score > 100) {
-  document.getElementById("output").innerHTML = "Invalid score.";
+  output += "Invalid<br>";
 } else if (score >= 90) {
-  document.getElementById("output").innerHTML = "Excellent";
+  output += "Excellent<br>";
 } else if (score >= 75) {
-  document.getElementById("output").innerHTML = "Good job";
+  output += "Good job<br>";
 } else if (score >= 60) {
-  document.getElementById("output").innerHTML = "You passed";
+  output += "You passed<br>";
 } else {
-  document.getElementById("output").innerHTML = "You need to review";
+  output += "You need to review<br>";
 }
 let choice = prompt("Choose a promo: A, B, or C").toUpperCase();
 switch (choice) {
   case "A":
-    document.getElementById("output").innerHTML = "1GB for 1 day";
+    output += "1GB for 1 day<br>";
     break;
   case "B":
-    document.getElementById("output").innerHTML = "5GB for 7 days";
+    output += "5GB for 7 days<br>";
     break;
   case "C":
-    document.getElementById("output").innerHTML = "10GB for 30 days";
+    output += "10GB for 30 days<br>";
     break;
   default:
-    document.getElementById("output").innerHTML = "Invalid choice";
+    output += "Invalid choice<br>";
 }
 let name = prompt("Enter your full name").toLowerCase();
 let vowelCount = 0;
@@ -48,4 +53,19 @@ for (let i = 0; i < name.length; i++) {
     vowelCount++;
   }
 }
-document.getElementById("output").innerHTML = "Your name contains " + vowelCount + " vowels.";
+output += "Your name contains " + vowelCount + " vowels.<br>";
+let username = prompt("Enter your username");
+let isValidUsername = /^[a-zA-Z0-9_]{3,}$/.test(username); 
+if (isValidUsername) {
+  output += "Username is valid<br>";
+} else {
+  output += "Username is not valid<br>";
+}
+let password = prompt("Enter your password");
+let correctPassword = "Grade9JS"; 
+if (password === correctPassword) {
+  output += "Account unlocked<br>";
+} else {
+  output += "Account locked<br>";
+}
+document.getElementById("output").innerHTML = output;
